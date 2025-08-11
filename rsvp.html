@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+    <link rel="stylesheet" href="CSS/gallery.css">
+</head>
+
+<header>
+    <div class="header-title">
+      <button class="openbtn" onclick="openNav()">☰</button>  
+    </div>
+    </header>
+    
+    <div id="mySidebar" class="sidebar">
+      <div class="sidebar_title"> Kevin & Katelynn 2026 </div>
+      <a href="javascript:void(0)" class="closebtn" onclick="closeNav()">×</a>
+    <a href="index.html">Home</a>
+    <a href="gallery.html">Gallery</a>
+    <a href="rsvp.html">RSVP</a>
+    <a target="_blank" href="https://www.amazon.com/wedding/share/kevnkate">Registry</a>
+    </div>
+</header> 
+
+<iframe allowtransparency="true" style="background: #FFFFFF;"  frameborder="0" height="100%" width="100%" src="https://evently.rsvp/rx6pe"></iframe>
+
+<script>
+    function openNav() {
+  document.getElementById("mySidebar").style.width = "275px";
+  document.getElementById("main").style.marginLeft = "275px";
+}
+
+function closeNav() {
+  document.getElementById("mySidebar").style.width = "0";
+  document.getElementById("main").style.marginLeft= "0";
+}
+</script>

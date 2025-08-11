@@ -1,0 +1,371 @@
+/* @font-face {
+    font-family: "Winter";
+    src: url(/static/fonts/Winter\ Storm.ttf);
+}
+
+@font-face{
+  font-family: "Geraldine";
+  src: url(/static/fonts/GeraldinePersonalUseItalic-PK12m.ttf);
+}
+
+@font-face{
+  font-family: "Raleway";
+  src: url(/static/fonts/Raleway-VariableFont_wght.ttf);
+} */
+
+
+body, html {
+  margin: 0;
+  padding: 0;
+}
+
+.main_image {
+  position: relative;
+  bottom: 100px;
+  width: 100%;
+  height: 105.0vh; /* Set height to 100% of viewport height */
+  overflow: hidden;
+  z-index: -1; /* Pushes the main image below other content */
+}
+
+.main_image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Automatically crop image to fill the container */
+}
+
+
+.content{
+  bottom: 100px;
+  margin: auto;
+  overflow: hidden;
+  position: relative;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+
+
+.row {
+  display: flex;
+}
+
+.column {
+  flex: 33.33%;
+  padding: 5px;
+}
+
+
+.sidebar_title{
+  color: white;
+  padding: 8px 8px 8px 32px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+.header-title {
+  padding-bottom: 500px;
+  margin-bottom: -500px;
+
+  /* margin-left: 200px;
+  margin-right: 200px; */
+
+  text-align: center;
+  color: rgb(255, 255, 255);
+  background: radial-gradient(circle at center top, #0a0a0a, rgba(255, 122, 89, 0) 500px);
+
+  font-size: 60px;
+  font-style: italic;
+  font-family: "Geraldine";
+
+}
+body {  
+  background-color: #FFFFEE;
+
+  }
+
+  /* Fancy Links */
+  a {
+    overflow: hidden;
+    position: relative;
+    display: inline-block;
+  }
+
+  p{
+    padding: 2%; 
+    width: 80%; 
+    margin-top: -50px; 
+    font-family: Raleway; 
+    font-size: xx-large; 
+    margin-left: 8%;
+    text-align: center;
+  }
+  
+  a::before,
+  a::after {
+   content: '';
+    position: absolute;
+    width: 100%;
+    left: 0;
+  }
+  a::before {
+    background-color: #E0DAC2;
+    height: 2px;
+    bottom: 0;
+    transform-origin: 100% 50%;
+    transform: scaleX(0);
+    transition: transform .3s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  a::after {
+    content: attr(data-replace);
+    height: 100%;
+    top: 0;
+    transform-origin: 100% 50%;
+    transform: translate3d(200%, 0, 0);
+    transition: transform .3s cubic-bezier(0.76, 0, 0.24, 1);
+    color: #E0DAC2;
+  }
+  
+  a:hover::before {
+    transform-origin: 0% 50%;
+    transform: scaleX(1);
+  }
+  a:hover::after {
+    transform: translate3d(0, 0, 0);
+  }
+  
+  a span {
+    display: inline-block;
+    transition: transform .3s cubic-bezier(0.76, 0, 0.24, 1);
+  }
+  
+  a:hover span {
+    transform: translate3d(-200%, 0, 0);
+  }
+  
+  /* Presentational Styles */
+
+  a {
+    text-decoration: none;
+    color: #18272F;
+    font-weight: 700;
+    vertical-align: top;
+  }
+
+/* The sidebar menu */
+.sidebar {
+  height: 100%; /* 100% Full-height */
+  width: 0; /* 0 width - change this with JavaScript */
+  position: fixed; /* Stay in place */
+  z-index: 1; /* Stay on top */
+  top: 0;
+  left: 0;
+  background-color: #111; /* Black*/
+  overflow-x: hidden; /* Disable horizontal scroll */
+  padding-top: 14px; /* Place content 14px from the top */
+  transition: 0.5s; /* 0.5 second transition effect to slide in the sidebar */
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+/* The sidebar links */
+.sidebar a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+}
+
+/* When you mouse over the navigation links, change their color */
+.sidebar a:hover {
+  color: #f1f1f1;
+}
+
+/* Position and style the close button (top right corner) */
+.sidebar .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+/* The button used to open the sidebar */
+.openbtn {
+  font-size: 20px;
+  cursor: pointer;
+  background-color: #111;
+  color: white;
+  padding: 10px 15px;
+  position: fixed;
+  top: 25px;
+  left: 10px;
+  border: none;
+}
+
+.openbtn:hover {
+  background-color: #444;
+}
+
+/* Style page content - use this if you want to push the page content to the right when you open the side navigation */
+#main {
+  transition: margin-left .5s; /* If you want a transition effect */
+  padding: 20px;
+}
+
+/* On smaller screens, where height is less than 450px, change the style of the sidenav (less padding and a smaller font size) */
+@media screen and (max-height: 450px) {
+  .sidebar {padding-top: 15px;}
+  .sidebar a {font-size: 18px;}
+}
+
+.redeem {
+  max-width: 200px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: #E0DAC2;
+  border-radius: 8px;
+}
+
+.redeem .alert {
+  background-color: #f44336;
+  color: white;
+  padding: 10px;
+  border-radius: 5px;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.redeem label {
+  font-weight: bold;
+  font-size: 25px;
+  display: block;
+  margin-bottom: 10px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+}
+
+.redeem input[type="text"]{
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #f1f1f1;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+.redeem input[type="submit"] {
+  background-color: #111;
+  color: #818181;
+  cursor: pointer;
+  width: 110%;
+  padding: 10px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  font-size: 15px;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+.redeem input[type="submit"]:hover {
+  color: #f1f1f1;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+
+}
+
+/* Scroll Bar Elements */
+
+/* width */
+::-webkit-scrollbar {
+	width: 0px;
+	background-color: #F5F5F5;
+}
+/* Track */
+::-webkit-scrollbar-track {
+	-webkit-box-shadow: inset 0 0 6px rgba(0,0,0,0.3);
+	background-color: #F5F5F5;
+}
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background-color: rgb(135, 192, 117);	
+	background-image: -webkit-linear-gradient(45deg,
+	                                          rgba(255, 255, 255, .2) 25%,
+											  transparent 25%,
+											  transparent 50%,
+											  rgba(255, 255, 255, .2) 50%,
+											  rgba(255, 255, 255, .2) 75%,
+											  transparent 75%,
+											  transparent)
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+  .location-box {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 30%;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    background: #DFDFE2;
+    font-family: sans-serif;
+    margin-left: 35%;
+    margin-right: 35%;
+    margin-bottom: 5%;
+  }
+  .location-content {
+    flex: 1;
+    padding: 20px;
+    min-width: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .location-content h3 {
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .location-content p {
+    margin: 8px 0 0;
+    color: #555;
+    font-size: 0.9rem;
+  }
+  .location-content a.button {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    background: #B4BBD5;
+    color: white;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 0.9rem;
+  }
+  .location-content a.button:hover {
+    background: #9aa0b8;
+  }
+  .location-image {
+    flex: 0 0 200px;
+    background: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .location-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (max-width: 600px) {
+    .location-image {
+      flex-basis: 100%;
+      height: 200px;
+    }
+  }

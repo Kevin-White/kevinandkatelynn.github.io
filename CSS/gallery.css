@@ -14,6 +14,8 @@ body {
   background-color: black;
   margin: 0rem;
   overflow: hidden;
+  position: fixed;  /* locks the body in place */
+
 }
 
 #image-track {

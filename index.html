@@ -31,6 +31,35 @@
             <img decoding="async" src="IMAGES/IMG_6929.jpg">
         </div>
     </div>
+
+
+        <!-- Countdown Container -->
+<div class="countdown-wrapper">
+  <div class="countdown-title">Wedding Countdown</div>
+  
+  <div class="countdown">
+    <div class="time-box">
+      <div class="flip" id="cd-days">00</div>
+      <span class="label">Days</span>
+    </div>
+    <div class="time-box">
+      <div class="flip" id="cd-hours">00</div>
+      <span class="label">Hours</span>
+    </div>
+    <div class="time-box">
+      <div class="flip" id="cd-minutes">00</div>
+      <span class="label">Minutes</span>
+    </div>
+    <div class="time-box">
+      <div class="flip" id="cd-seconds">00</div>
+      <span class="label">Seconds</span>
+    </div>
+  </div>
+</div>
+<br><br>
+
+<br><br><br><br>
+
     <img src="IMAGES/Your_paragraph_text-removebg-preview.png"
         style="display: block; margin-left: auto; margin-right: auto; margin-top: -90px; width: 350px;">
     <div style="text-align: center;"></div>
@@ -60,6 +89,36 @@
         These two band nerds have always been by each other's side and are so
         excited to celebrate their love with friends and family on 4/11/26.
     </p>
+
+
+<script>
+  // Set your wedding date/time here
+  const targetDate = new Date("2026-04-11T01:00:00").getTime();
+
+  function updateCountdown() {
+    const now = new Date().getTime();
+    const diff = targetDate - now;
+
+    if (diff <= 0) {
+      document.getElementById("wedding-countdown").innerHTML = "It's wedding time! 💍";
+      clearInterval(timer);
+      return;
+    }
+
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("cd-days").textContent = String(days).padStart(2, '0');
+    document.getElementById("cd-hours").textContent = String(hours).padStart(2, '0');
+    document.getElementById("cd-minutes").textContent = String(minutes).padStart(2, '0');
+    document.getElementById("cd-seconds").textContent = String(seconds).padStart(2, '0');
+  }
+
+  const timer = setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>
 
 <div class="location-box">
   <div class="location-content">
